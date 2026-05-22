@@ -1,0 +1,177 @@
+name: CI
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+    branches: [main]
+
+# Limit permissions to prevent secret theft via compromised actions
+permissions:
+  contents: read
+  security-events: write
+  pull-requests: read
+
+jobs:
+  test:
+    name: PHP ${{ matrix.php }} / ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        php: ["8.4"]
+        os: [ubuntu-latest]
+    
+    # Restrict job permissions further
+    permissions:
+      contents: read
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@c85c95e3d7251135ab7dc9ce3241c5835cc595a9 # v4.1.1
+
+      - name: Set up PHP
+        uses: shivammathur/setup-php@a36469d12209402e8a8b4a10189df91e7cf0dba2 # v2.30.4
+        with:
+          php-version: ${{ matrix.php }}
+          extensions: intl, json, mbstring, posix
+          coverage: xdebug
+          tools: composer:2.7.2
+
+      - name: Validate composer.json
+        run: composer validate --strict --no-check-lock
+
+      - name: Get Composer cache directory
+        id: composer-cache
+        run: echo "dir=$(composer config cache-files-dir)" >> $GITHUB_OUTPUT
+
+      - name: Cache Composer packages
+        uses: actions/cache@0c45773b623bea8c8e75f6c82b208c3cf94ea4f9 # v4.0.2
+        with:
+          path: ${{ steps.composer-cache.outputs.dir }}
+          key: ${{ runner.os }}-composer-${{ hashFiles('**/composer.lock') }}
+          restore-keys: ${{ runner.os }}-composer-
+
+      - name: Install dependencies
+        run: |
+          composer install \
+            --no-interaction \
+            --no-progress \
+            --prefer-dist \
+            --optimize-autoloader \
+            --no-cache \
+            --no-dev
+        env:
+          COMPOSER_DISCARD_CHANGES: stash
+          COMPOSER_NO_INTERACTION: "1"
+
+      - name: Run tests
+        run: composer test
+        env:
+          COMPOSER_DISCARD_CHANGES: stash
+
+      - name: Run static analysis
+        run: composer stan
+        continue-on-error: true
+        env:
+          COMPOSER_DISCARD_CHANGES: stash
+
+  laravel-compat:
+    name: Laravel ${{ matrix.laravel }} / PHP ${{ matrix.php }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        php: ["8.4"]
+        laravel: ["11.*", "12.*"]
+    
+    permissions:
+      contents: read
+
+    steps:
+      - uses: actions/checkout@c85c95e3d7251135ab7dc9ce3241c5835cc595a9 # v4.1.1
+
+      - name: Set up PHP
+        uses: shivammathur/setup-php@a36469d12209402e8a8b4a10189df91e7cf0dba2 # v2.30.4
+        with:
+          php-version: ${{ matrix.php }}
+          extensions: intl, json, mbstring, posix
+          tools: composer:2.7.2
+
+      - name: Require Laravel ${{ matrix.laravel }}
+        run: |
+          composer require \
+            "laravel/framework:${{ matrix.laravel }}" \
+            --no-interaction \
+            --no-progress \
+            --no-update \
+            --dev
+        env:
+          COMPOSER_DISCARD_CHANGES: stash
+
+      - name: Install dependencies
+        run: |
+          composer install \
+            --no-interaction \
+            --no-progress \
+            --prefer-dist \
+            --optimize-autoloader \
+            --no-cache
+        env:
+          COMPOSER_DISCARD_CHANGES: stash
+          COMPOSER_NO_INTERACTION: "1"
+
+      - name: Run tests
+        run: composer test
+        env:
+          COMPOSER_DISCARD_CHANGES: stash
+
+  symfony-compat:
+    name: Symfony ${{ matrix.symfony }} / PHP ${{ matrix.php }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        php: ["8.4"]
+        symfony: ["6.4.*", "7.0.*"]
+    
+    permissions:
+      contents: read
+
+    steps:
+      - uses: actions/checkout@c85c95e3d7251135ab7dc9ce3241c5835cc595a9 # v4.1.1
+
+      - name: Set up PHP
+        uses: shivammathur/setup-php@a36469d12209402e8a8b4a10189df91e7cf0dba2 # v2.30.4
+        with:
+          php-version: ${{ matrix.php }}
+          extensions: intl, json, mbstring, posix
+          tools: composer:2.7.2
+
+      - name: Require Symfony ${{ matrix.symfony }}
+        run: |
+          composer require \
+            "symfony/framework-bundle:${{ matrix.symfony }}" \
+            --no-interaction \
+            --no-progress \
+            --no-update \
+            --dev
+        env:
+          COMPOSER_DISCARD_CHANGES: stash
+
+      - name: Install dependencies
+        run: |
+          composer install \
+            --no-interaction \
+            --no-progress \
+            --prefer-dist \
+            --optimize-autoloader \
+            --no-cache
+        env:
+          COMPOSER_DISCARD_CHANGES: stash
+          COMPOSER_NO_INTERACTION: "1"
+
+      - name: Run tests
+        run: composer test
+        env:
+          COMPOSER_DISCARD_CHANGES: stash

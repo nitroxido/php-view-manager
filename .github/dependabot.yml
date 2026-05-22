@@ -1,0 +1,42 @@
+version: 2
+
+updates:
+  # Automatically update GitHub Actions to latest commit SHA
+  # Review each update before merging to ensure no malicious changes
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+      time: "03:00"
+    reviewers:
+      - "@maintainers"
+    assignees:
+      - "@maintainers"
+    commit-message:
+      prefix: "ci: "
+      include: scope
+    open-pull-requests-limit: 5
+    rebase-strategy: auto
+    allow:
+      - dependency-type: "direct"
+
+  # Dependabot can also monitor composer dependencies
+  # but composer.lock is the source of truth
+  - package-ecosystem: composer
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+      time: "04:00"
+    reviewers:
+      - "@maintainers"
+    commit-message:
+      prefix: "deps: "
+      include: scope
+    open-pull-requests-limit: 3
+    # Only allow security updates and direct dependencies
+    allow:
+      - dependency-type: "direct"
+    # Require composer.lock to be in sync
+    versioning-strategy: increase

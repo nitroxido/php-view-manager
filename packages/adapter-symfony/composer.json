@@ -1,0 +1,17 @@
+{
+    "name": "phpviewmanager/adapter-symfony",
+    "description": "PHP View Manager – Symfony adapter",
+    "type": "symfony-bundle",
+    "license": "MIT",
+    "require": {
+        "php": "^8.4",
+        "phpviewmanager/core": "^1.0",
+        "symfony/framework-bundle": "^6.4 || ^7.0",
+        "symfony/translation": "^6.4 || ^7.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "PhpViewManager\\Symfony\\": "src/"
+        }
+    }
+}

@@ -1,0 +1,30 @@
+{
+    "name": "phpviewmanager/core",
+    "description": "PHP View Manager – framework-agnostic template-to-class transpiler core",
+    "type": "library",
+    "license": "MIT",
+    "require": {
+        "php": "^8.4",
+        "ext-intl": "*",
+        "ext-json": "*",
+        "ext-mbstring": "*"
+    },
+    "require-dev": {
+        "phpunit/phpunit": "^11"
+    },
+    "autoload": {
+        "psr-4": {
+            "PhpViewManager\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "PhpViewManager\\Tests\\Core\\": "tests/"
+        }
+    },
+    "extra": {
+        "branch-alias": {
+            "dev-main": "1.0-dev"
+        }
+    }
+}

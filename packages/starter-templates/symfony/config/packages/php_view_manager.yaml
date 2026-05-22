@@ -1,0 +1,15 @@
+php_view_manager:
+    template_path: '%kernel.project_dir%/templates'
+    compiled_path: '%kernel.project_dir%/var/cache/%kernel.environment%/views/compiled'
+    namespace: 'Generated'
+    template_extension: '.view.php'
+
+    i18n:
+        enabled: true
+        catalog_path: '%kernel.project_dir%/translations/vm'
+        namespace: 'app'
+
+    cache:
+        # 'array' for dev/test, 'filesystem' for production
+        driver: '%env(default:array:VIEW_CACHE_DRIVER)%'
+        path: '%kernel.project_dir%/var/cache/%kernel.environment%/views/fragments'
