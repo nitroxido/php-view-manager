@@ -28,7 +28,7 @@ jobs:
 
     steps:
       - name: Checkout
-        uses: actions/checkout@c85c95e3d7251135ab7dc9ce3241c5835cc595a9 # v4.1.1
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v4.1.1
 
       - name: Set up PHP
         uses: shivammathur/setup-php@a36469d12209402e8a8b4a10189df91e7cf0dba2 # v2.30.4
@@ -89,7 +89,7 @@ jobs:
       contents: read
 
     steps:
-      - uses: actions/checkout@c85c95e3d7251135ab7dc9ce3241c5835cc595a9 # v4.1.1
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v4.1.1
 
       - name: Set up PHP
         uses: shivammathur/setup-php@a36469d12209402e8a8b4a10189df91e7cf0dba2 # v2.30.4
@@ -139,7 +139,7 @@ jobs:
       contents: read
 
     steps:
-      - uses: actions/checkout@c85c95e3d7251135ab7dc9ce3241c5835cc595a9 # v4.1.1
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v4.1.1
 
       - name: Set up PHP
         uses: shivammathur/setup-php@a36469d12209402e8a8b4a10189df91e7cf0dba2 # v2.30.4
