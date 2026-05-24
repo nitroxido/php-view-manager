@@ -1,0 +1,33 @@
+{
+    "name": "phpviewmanager/project",
+    "description": "PHP View Manager – template-to-class transpiler for PHP 8.4 (monorepo root)",
+    "type": "project",
+    "license": "MIT",
+    "require": {
+        "php": "^8.4"
+    },
+    "require-dev": {
+        "phpviewmanager/core": "*@dev",
+        "phpunit/phpunit": "^11",
+        "phpstan/phpstan": "^1.12",
+        "friendsofphp/php-cs-fixer": "^3.0"
+    },
+    "repositories": [
+        { "type": "path", "url": "packages/core",            "options": { "symlink": true } },
+        { "type": "path", "url": "packages/adapter-laravel",  "options": { "symlink": true } },
+        { "type": "path", "url": "packages/adapter-symfony",  "options": { "symlink": true } }
+    ],
+    "autoload-dev": {
+        "psr-4": {
+            "PhpViewManager\\Tests\\": "tests/"
+        }
+    },
+    "scripts": {
+        "test":    "vendor/bin/phpunit",
+        "stan":    "vendor/bin/phpstan analyse packages/core/src --level=5",
+        "cs-fix":  "vendor/bin/php-cs-fixer fix",
+        "cs-check": "vendor/bin/php-cs-fixer fix --dry-run --diff"
+    },
+    "minimum-stability": "dev",
+    "prefer-stable": true
+}

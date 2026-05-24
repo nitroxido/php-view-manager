@@ -1,0 +1,14 @@
+# Global
+* @nitroxido
+
+# Compiler & runtime
+packages/core/src/Compiler/ @nitroxido
+packages/core/src/Runtime/  @nitroxido
+
+# Adapters
+packages/adapter-laravel/   @nitroxido
+packages/adapter-symfony/   @nitroxido
+
+# Tests & CI
+tests/                      @nitroxido
+.github/workflows/          @nitroxido

@@ -1,0 +1,9 @@
+/vendor/
+/build/
+/.phpunit.cache/
+/.php-cs-fixer.cache/
+/packages/*/vendor/
+*.DS_Store
+*.md
+!README.md
+!SECURITY.md

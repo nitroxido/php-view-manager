@@ -1,0 +1,24 @@
+{
+    "name": "phpviewmanager/adapter-laravel",
+    "description": "PHP View Manager – Laravel adapter",
+    "type": "library",
+    "license": "MIT",
+    "require": {
+        "php": "^8.4",
+        "phpviewmanager/core": "^1.0",
+        "illuminate/support": "^11.0 || ^12.0",
+        "illuminate/translation": "^11.0 || ^12.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "PhpViewManager\\Laravel\\": "src/"
+        }
+    },
+    "extra": {
+        "laravel": {
+            "providers": [
+                "PhpViewManager\\Laravel\\ViewManagerServiceProvider"
+            ]
+        }
+    }
+}
