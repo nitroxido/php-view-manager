@@ -9,7 +9,7 @@
     "require-dev": {
         "phpviewmanager/core": "*@dev",
         "phpunit/phpunit": "^11",
-        "phpstan/phpstan": "^1.12",
+        "phpstan/phpstan": "^2.2",
         "friendsofphp/php-cs-fixer": "^3.0"
     },
     "repositories": [
