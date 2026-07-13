@@ -10,7 +10,7 @@
         "phpviewmanager/core": "*@dev",
         "phpunit/phpunit": "^11",
         "phpstan/phpstan": "^1.12",
-        "friendsofphp/php-cs-fixer": "^3.0"
+        "friendsofphp/php-cs-fixer": "^3.95"
     },
     "repositories": [
         { "type": "path", "url": "packages/core",            "options": { "symlink": true } },
